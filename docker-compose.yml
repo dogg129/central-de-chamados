@@ -1,0 +1,16 @@
+# PostgreSQL local de desenvolvimento. Defina usuário e senha no .env (não há credenciais fixas aqui).
+services:
+  db:
+    image: postgres:16
+    container_name: chamados-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Defina POSTGRES_USER no arquivo .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+      POSTGRES_DB: ${POSTGRES_DB:-chamados}
+    ports:
+      - "5436:5432"
+    volumes:
+      - chamados-data:/var/lib/postgresql/data
+
+volumes:
+  chamados-data:
